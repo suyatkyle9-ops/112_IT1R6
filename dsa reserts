@@ -1,0 +1,237 @@
+# School Supply Inventory Management System
+# Using Insertion Sort Algorithm
+
+from datetime import datetime
+
+inventory = []
+
+# Add Item
+def add_item():
+    print("\nADD NEW ITEM")
+
+    name = input("Item Name: ")
+    category = input("Category: ")
+
+    while True:
+        try:
+            quantity = int(input("Quantity: "))
+            if quantity < 0:
+                print("Quantity cannot be negative.")
+            else:
+                break
+        except:
+            print("Enter a valid number.")
+
+    unit = input("Unit of Measure: ")
+    date = input("Date of Entry (YYYY-MM-DD): ")
+
+    item = {
+        "name": name,
+        "category": category,
+        "quantity": quantity,
+        "unit": unit,
+        "date": date
+    }
+
+    inventory.append(item)
+
+    print("Item added successfully!\n")
+
+
+# Insertion Sort
+def insertion_sort(data, key):
+
+    for i in range(1, len(data)):
+
+        current = data[i]
+        j = i - 1
+
+        while j >= 0 and str(data[j][key]).lower() > str(current[key]).lower():
+            data[j + 1] = data[j]
+            j -= 1
+
+        data[j + 1] = current
+
+
+# Display Inventory
+def display_inventory():
+
+    if len(inventory) == 0:
+        print("\nInventory is empty.\n")
+        return
+
+    print("\nCURRENT INVENTORY")
+    print("-" * 75)
+
+    for item in inventory:
+
+        print(f"Item Name : {item['name']}")
+        print(f"Category  : {item['category']}")
+        print(f"Quantity  : {item['quantity']} {item['unit']}")
+        print(f"Date      : {item['date']}")
+
+        if item['quantity'] <= 5:
+            print("Status    : LOW STOCK")
+
+        print("-" * 75)
+
+
+# Sort Menu
+def sort_inventory():
+
+    if len(inventory) == 0:
+        print("\nNo items to sort.\n")
+        return
+
+    print("\nSORT INVENTORY")
+    print("[1] Sort by Name")
+    print("[2] Sort by Category")
+    print("[3] Sort by Quantity")
+
+    choice = input("Choose option: ")
+
+    if choice == "1":
+        insertion_sort(inventory, "name")
+        print("\nInventory sorted by name.\n")
+
+    elif choice == "2":
+        insertion_sort(inventory, "category")
+        print("\nInventory sorted by category.\n")
+
+    elif choice == "3":
+        insertion_sort(inventory, "quantity")
+        print("\nInventory sorted by quantity.\n")
+
+    else:
+        print("\nInvalid choice.\n")
+
+
+# Search Item
+def search_item():
+
+    if len(inventory) == 0:
+        print("\nInventory is empty.\n")
+        return
+
+    keyword = input("\nEnter item name to search: ").lower()
+
+    found = False
+
+    for item in inventory:
+
+        if keyword in item['name'].lower():
+
+            print("\nITEM FOUND")
+            print("-" * 40)
+
+            print(f"Item Name : {item['name']}")
+            print(f"Category  : {item['category']}")
+            print(f"Quantity  : {item['quantity']} {item['unit']}")
+            print(f"Date      : {item['date']}")
+
+            found = True
+
+    if not found:
+        print("\nItem not found.\n")
+
+
+# Update Item
+def update_item():
+
+    if len(inventory) == 0:
+        print("\nInventory is empty.\n")
+        return
+
+    name = input("\nEnter item name to update: ").lower()
+
+    for item in inventory:
+
+        if item['name'].lower() == name:
+
+            print("\nLeave blank if no changes.\n")
+
+            new_category = input("New Category: ")
+            new_quantity = input("New Quantity: ")
+            new_unit = input("New Unit: ")
+
+            if new_category != "":
+                item['category'] = new_category
+
+            if new_quantity != "":
+                item['quantity'] = int(new_quantity)
+
+            if new_unit != "":
+                item['unit'] = new_unit
+
+            print("\nItem updated successfully!\n")
+            return
+
+    print("\nItem not found.\n")
+
+
+# Delete Item
+def delete_item():
+
+    if len(inventory) == 0:
+        print("\nInventory is empty.\n")
+        return
+
+    name = input("\nEnter item name to delete: ").lower()
+
+    for item in inventory:
+
+        if item['name'].lower() == name:
+            inventory.remove(item)
+
+            print("\nItem deleted successfully!\n")
+            return
+
+    print("\nItem not found.\n")
+
+
+# Main Menu
+def main():
+
+    while True:
+
+        print("\n==============================")
+        print(" SCHOOL SUPPLY INVENTORY ")
+        print("==============================")
+
+        print("[1] Add Item")
+        print("[2] Display Inventory")
+        print("[3] Sort Inventory")
+        print("[4] Search Item")
+        print("[5] Update Item")
+        print("[6] Delete Item")
+        print("[7] Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_item()
+
+        elif choice == "2":
+            display_inventory()
+
+        elif choice == "3":
+            sort_inventory()
+
+        elif choice == "4":
+            search_item()
+
+        elif choice == "5":
+            update_item()
+
+        elif choice == "6":
+            delete_item()
+
+        elif choice == "7":
+            print("\nProgram closed.")
+            break
+
+        else:
+            print("\nInvalid choice. Try again.\n")
+
+
+main()
